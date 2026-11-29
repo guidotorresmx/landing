@@ -1,26 +1,25 @@
-nav.header-widget.navbar.is-fixed-top.is-hidden-print.is-dark#navbar(role='navigation' aria-label='main navigation')
-  .navbar-brand.is-dark
-    a.navbar-item.brand-link.is-dark(href='https://www.guidotorres.mx')
+nav.site-nav.is-hidden-print#navbar(role='navigation' aria-label='Main navigation')
+  .nav-inner
+    a.nav-brand(href='https://www.guidotorres.mx')
       include logo
-      span.brand-name guidotorresmx
-    a.navbar-burger.burger.is-dark(role='button' aria-label='menu' aria-expanded='false' data-target='navbar-main')
-      span(aria-hidden='true')
-      span(aria-hidden='true')
-      span(aria-hidden='true')
+      span guidotorresmx
 
-  #navbar-main.navbar-menu.is-dark
-    .navbar-start.has-text-centered-touch.is-dark
-      a.navbar-item.nav-pill.is-dark(href='https://www.guidotorres.mx/blog')
-        | Blog
-      a.navbar-item.nav-pill.is-dark(href='https://www.guidotorres.mx/blog/about')
-        | About
-      a.navbar-item.nav-pill.is-dark(href='https://www.guidotorres.mx/resume')
-        | Resume
+    button.nav-toggle#nav-toggle(
+      type='button'
+      aria-expanded='false'
+      aria-controls='nav-menu'
+      aria-label='Toggle navigation menu'
+    )
+      span.nav-toggle-bar
+      span.nav-toggle-bar
+      span.nav-toggle-bar
 
-      span.navbar-item.is-dark.is-spaced
-        block topic
-
-    .navbar-end.has-text-centered-mobile.is-size-6-mobile.is-dark.is-spaced
-      .navbar-item.is-dark
-        .field.is-grouped.is-grouped-centered.is-dark
-          include sns
+    ul.nav-links#nav-menu
+      li
+        a.nav-link(href='https://www.guidotorres.mx/blog/') Blog
+      li
+        a.nav-link(href='https://www.guidotorres.mx/blog/about/') About
+      li
+        a.nav-link(href='https://www.guidotorres.mx/resume') Resume
+      li
+        a.nav-link.is-active(href='https://www.guidotorres.mx/landing/' aria-current='page') Demo

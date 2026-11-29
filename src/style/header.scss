@@ -1,133 +1,209 @@
-@import "common/helper";
+/* ==========================================================================
+   Navbar (Canonical Shared Component — matches guidotorres.mx)
+   ========================================================================== */
 
-.header-widget {
-  background: rgba(11, 12, 18, 0.72) !important;
+.site-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  background: rgba(7, 8, 13, 0.72);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 0.25rem 1.25rem;
-  min-height: 64px;
+  transition: background-color 0.25s ease, border-color 0.25s ease,
+    box-shadow 0.25s ease;
 
-  .brand-link {
+  &.is-scrolled {
+    background: rgba(7, 8, 13, 0.9);
+    border-bottom-color: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  }
+
+  .nav-inner {
+    width: 100%;
+    max-width: 1180px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .nav-brand {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    background: transparent !important;
-  }
-
-  .brand-name {
-    font-family: "Space Grotesk", sans-serif;
+    gap: 11px;
+    font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
     font-weight: 700;
-    font-size: 1.05rem;
+    font-size: 1.06rem;
     letter-spacing: -0.02em;
-    color: #f4f6fc;
-  }
-
-  .nav-pill {
-    border-radius: 999px;
-    margin: 0.25rem 0.2rem;
-    padding: 0.45rem 0.95rem;
-    font-size: 0.92rem;
-    font-weight: 500;
-    color: #b5bdd2 !important;
-    background: transparent !important;
-    transition: color 0.2s ease, background-color 0.2s ease;
+    color: #f5f7ff !important;
+    text-decoration: none;
 
     &:hover,
-    &:focus {
-      color: #ffffff !important;
-      background: rgba(255, 255, 255, 0.08) !important;
+    &:focus-visible {
+      color: #f5f7ff !important;
+
+      #logo-brand {
+        transform: rotateZ(18deg);
+      }
+      #arrow1 {
+        transform: rotateZ(45deg) translate(30%, -125%);
+      }
+      #arrow2 {
+        transform: rotateZ(45deg) translate(18.5%, -97.5%);
+      }
+      #arrow3 {
+        transform: rotateZ(45deg) translate(7%, -70%);
+      }
+    }
+
+    #logo-brand {
+      height: 28px;
+      width: auto;
+      display: block;
+      flex-shrink: 0;
+      overflow: visible;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #arrow1,
+    #arrow2,
+    #arrow3 {
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
     }
   }
 
-  a.button.is-dark {
-    color: #a8b0c6;
-    background: rgba(255, 255, 255, 0.04) !important;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 9px;
-    width: 34px;
-    height: 34px;
+  .nav-links {
+    list-style: none;
+    margin: 0;
     padding: 0;
-    margin: 0 3px;
-    transition: transform 0.2s ease, color 0.2s ease, border-color 0.2s ease,
-      background-color 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
 
-    &:hover {
-      transform: translateY(-2px);
-      background: rgba(148, 119, 245, 0.16) !important;
-      border-color: rgba(148, 119, 245, 0.45);
-      color: #f58a78 !important;
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 15px;
+    border-radius: 999px;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+      sans-serif;
+    font-size: 0.92rem;
+    font-weight: 500;
+    line-height: 1.25;
+    color: #a2a8bd !important;
+    border: 1px solid transparent;
+    text-decoration: none;
+    transition: color 0.2s ease, background-color 0.2s ease,
+      border-color 0.2s ease;
 
-      i {
-        color: #f58a78 !important;
+    &:hover,
+    &:focus-visible {
+      color: #f5f7ff !important;
+      background: rgba(255, 255, 255, 0.07);
+      outline: none;
+    }
+
+    &.is-active {
+      color: #f5f7ff !important;
+      background: rgba(148, 119, 245, 0.16);
+      border-color: rgba(148, 119, 245, 0.38);
+
+      &:hover {
+        background: rgba(148, 119, 245, 0.24);
+        border-color: rgba(245, 138, 120, 0.5);
       }
     }
   }
 
-  i {
-    margin: 0;
-    font-size: 0.95rem;
-  }
+  .nav-toggle {
+    display: none;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.04);
+    color: #f5f7ff;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
 
-  .is-dark {
-    background: transparent;
-  }
-}
-
-@media screen and (max-width: 1023px) {
-  .header-widget {
-    padding: 0.25rem 0.75rem;
-  }
-
-  .navbar-menu {
-    background: rgba(13, 15, 24, 0.96) !important;
-    backdrop-filter: blur(20px);
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
-    padding: 0.75rem 1rem;
-  }
-}
-
-nav#navbar {
-  background: rgba(11, 12, 18, 0.72) !important;
-  transition: transform 0.3s ease, box-shadow 0.3s ease,
-    background-color 0.3s ease;
-}
-
-.scroll-down {
-  transform: translateY(-100%);
-}
-
-.scroll-up {
-  background: rgba(11, 12, 18, 0.9) !important;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-}
-
-#arrow1,
-#arrow2,
-#arrow3 {
-  transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-#logo-brand {
-  height: 32px;
-  width: auto;
-  max-height: 2rem;
-  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-
-  &:hover,
-  &:focus,
-  &:active {
-    transform: rotateZ(18deg);
-
-    #arrow1 {
-      transform: rotateZ(45deg) translate(30%, -125%);
+    &:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.16);
     }
-    #arrow2 {
-      transform: rotateZ(45deg) translate(18.5%, -97.5%);
+
+    .nav-toggle-bar {
+      width: 18px;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+      transition: transform 0.25s ease, opacity 0.2s ease;
     }
-    #arrow3 {
-      transform: rotateZ(45deg) translate(7%, -70%);
+
+    &[aria-expanded="true"] {
+      .nav-toggle-bar:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+      }
+      .nav-toggle-bar:nth-child(2) {
+        opacity: 0;
+      }
+      .nav-toggle-bar:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .site-nav {
+    .nav-toggle {
+      display: inline-flex;
+    }
+
+    .nav-links {
+      position: fixed;
+      top: 76px;
+      left: 16px;
+      right: 16px;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6px;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(11, 13, 22, 0.96);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-10px);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+
+      &.is-open {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+    }
+
+    .nav-link {
+      justify-content: center;
+      padding: 12px 16px;
     }
   }
 }
