@@ -39,7 +39,9 @@ export function updateGrid(gridProps, handleOnClick) {
   createGrid(gridProps);
   if (!wrapper) return;
   wrapper.querySelectorAll(".tile").forEach((tile) => {
-    tile.addEventListener("click", () => handleOnClick(Number(tile.dataset.index)));
+    tile.addEventListener("pointerdown", () =>
+      handleOnClick(Number(tile.dataset.index))
+    );
   });
 }
 

@@ -1,22 +1,43 @@
-section.hero-stage(aria-label="Interactive tile grid hero")
+section.hero-stage#hero-stage(aria-label="Interactive tile grid game")
   .wrapper(aria-hidden="true")
     .one
     .two
     .three
-  #tiles(aria-label="Interactive tile grid — click any tile to trigger a ripple wave")
+  #tiles(aria-label="Interactive tile grid")
 
   .hero-overlay
-    .hero-panel
-      span.hero-eyebrow
-        span.hero-dot(aria-hidden="true")
-        | Interactive Web Experiment
-      h1.hero-heading
-        | Marco 
-        span.accent-text Guido
-      p.hero-copy
-        | Software engineer crafting resilient backend systems and playful, interactive interfaces. Click any tile behind this card to send a ripple wave across the canvas.
+    .hero-panel#hero-dock(role="region" aria-label="Game controls bar")
+      .hero-top
+        h1.hero-heading
+          | Tile 
+          span.accent-text Rush
+        .mode-switch(role="group" aria-label="Game mode")
+          button.mode-pill.is-active#mode-rush(type="button" data-mode="rush") Rush
+          button.mode-pill#mode-memory(type="button" data-mode="memory") Memory
+        p.hero-hint#grid-status Hit Play (or Space) — Chains, Nova bombs &amp; Fever mode!
+
+      .game-hud#game-hud(hidden)
+        .hud-stat
+          span.hud-label#hud-primary-label Score
+          strong.hud-value#hud-score 0
+        .hud-stat
+          span.hud-label#hud-secondary-label Combo
+          strong.hud-value.hud-value--coral#hud-combo x1
+        .hud-stat#hud-time-wrap
+          span.hud-label Time
+          strong.hud-value.hud-value--violet#hud-time 30s
+        .hud-stat
+          span.hud-label Best
+          strong.hud-value#hud-best 0
+        .fever-wrap#fever-wrap(title="Fever multiplier meter")
+          span.fever-label#fever-label FEVER
+          .fever-track
+            .fever-fill#fever-fill
+
       .hero-cta-group
-        a.hero-btn.hero-btn--primary(href="https://www.guidotorres.mx/resume") View Resume
-        a.hero-btn.hero-btn--ghost(href="https://www.guidotorres.mx/blog") Read Blog
-        button.hero-btn.hero-btn--ghost#trigger-wave(type="button") Trigger Wave
-      p.hero-hint#grid-status Click any tile to reveal or hide the gradient backdrop
+        button.hero-btn.hero-btn--primary#game-toggle(type="button") Play
+        button.hero-btn.hero-btn--ghost#trigger-wave(type="button") Wave
+        button.dock-close-btn#sound-toggle(type="button" aria-label="Toggle sound" title="Sound on") 🔊
+        button.dock-close-btn#hero-dock-close(type="button" aria-label="Close bar" title="Close") ×
+
+    button.dock-reopen-btn#hero-dock-reopen(type="button" aria-label="Show bar" title="Show controls" hidden) Controls
