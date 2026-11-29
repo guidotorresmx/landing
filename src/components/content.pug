@@ -1,6 +1,22 @@
-.wrapper
+section.hero-stage(aria-label="Interactive tile grid hero")
+  .wrapper(aria-hidden="true")
     .one
     .two
     .three
-#tiles
+  #tiles(aria-label="Interactive tile grid — click any tile to trigger a ripple wave")
 
+  .hero-overlay
+    .hero-panel
+      span.hero-eyebrow
+        span.hero-dot(aria-hidden="true")
+        | Interactive Web Experiment
+      h1.hero-heading
+        | Marco 
+        span.accent-text Guido
+      p.hero-copy
+        | Software engineer crafting resilient backend systems and playful, interactive interfaces. Click any tile behind this card to send a ripple wave across the canvas.
+      .hero-cta-group
+        a.hero-btn.hero-btn--primary(href="https://www.guidotorres.mx/resume") View Resume
+        a.hero-btn.hero-btn--ghost(href="https://www.guidotorres.mx/blog") Read Blog
+        button.hero-btn.hero-btn--ghost#trigger-wave(type="button") Trigger Wave
+      p.hero-hint#grid-status Click any tile to reveal or hide the gradient backdrop

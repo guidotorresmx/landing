@@ -1,60 +1,69 @@
 import anime from "animejs/lib/anime.es.js";
-import { getGridSize, createGrid, updateGrid } from "./utils/gridHandler";
+import { getGridSize, updateGrid } from "./utils/gridHandler";
 
 const gridProps = {
-  msSpeed: 50,
-  pxSize: 50,
+  msSpeed: 42,
+  pxSize: 56,
   toggled: false,
+};
+
+const updateStatusText = () => {
+  const statusEl = document.getElementById("grid-status");
+  if (!statusEl) return;
+  statusEl.textContent = gridProps.toggled
+    ? "Gradient revealed — click any tile to restore the dark grid"
+    : "Click any tile to reveal or hide the gradient backdrop";
 };
 
 const handleOnClick = (index) => {
   gridProps.toggled = !gridProps.toggled;
-  let [columns, rows] = getGridSize(gridProps);
+  const [columns, rows] = getGridSize(gridProps);
   anime({
     targets: ".tile",
-    opacity: gridProps.toggled ? 0 : 0.95,
+    opacity: gridProps.toggled ? 0.14 : 0.94,
     scale: [
-      { value: 0.1, easing: "easeOutSine", duration: 50 },
-      { value: 1, easing: "easeInOutQuad", duration: 75 },
+      { value: 0.18, easing: "easeOutSine", duration: 60 },
+      { value: 1, easing: "easeInOutQuad", duration: 110 },
     ],
     delay: anime.stagger(gridProps.msSpeed, {
       grid: [columns, rows],
-      from: index,
+      from: Number(index),
     }),
   });
+  updateStatusText();
 };
 
 const handleOnLoad = () => {
-  let [columns, rows] = getGridSize(gridProps);
+  const [columns, rows] = getGridSize(gridProps);
   anime({
     targets: ".tile",
     scale: [
-      { value: 0.1, easing: "easeOutSine", duration: 50 },
-      { value: 1, easing: "easeInOutQuad", duration: 75 },
+      { value: 0.15, easing: "easeOutSine", duration: 55 },
+      { value: 1, easing: "easeInOutQuad", duration: 90 },
     ],
     delay: anime.stagger(gridProps.msSpeed, {
       grid: [columns, rows],
-      from: "last",
-    }),
-  });
-};
-
-const cornerAnimation = () => {
-  let [columns, rows] = getGridSize(gridProps);
-  anime({
-    targets: ".tile",
-    translateX: anime.stagger(10, { grid: [14, 5], from: "center", axis: "x" }),
-    translateY: anime.stagger(10, { grid: [14, 5], from: "center", axis: "y" }),
-    rotateZ: anime.stagger([0, 90], {
-      grid: [14, 5],
       from: "center",
-      axis: last - columns + 1 || columns,
     }),
-    delay: anime.stagger(200, { grid: [14, 5], from: "center" }),
-    easing: "easeInOutQuad",
   });
 };
 
 updateGrid(gridProps, handleOnClick);
-window.onresize = () => updateGrid(gridProps, handleOnClick);
-window.onload = () => handleOnLoad();
+updateStatusText();
+
+let resizeTimer;
+window.addEventListener("resize", () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => updateGrid(gridProps, handleOnClick), 120);
+});
+
+window.addEventListener("load", handleOnLoad);
+
+const waveBtn = document.getElementById("trigger-wave");
+if (waveBtn) {
+  waveBtn.addEventListener("click", () => {
+    const [columns, rows] = getGridSize(gridProps);
+    const centerIndex = Math.floor((columns * rows) / 2);
+    handleOnClick(centerIndex);
+  });
+}

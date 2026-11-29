@@ -1,5 +1,7 @@
 - var theme = 'dark'
 - var lang  = 'en'
+- var pageTitle = 'Marco Guido — Interactive Grid Landing'
+- var description = 'Interactive animated tile grid and ambient gradient landing page by Marco Guido.'
 - var url_for = function(path){
 -     return "" + path;
 -   }
@@ -13,6 +15,6 @@ html(lang=`${ lang }` class= `appearance-${ theme }`)
     main.is-fixed-top
       include components/content
     include components/footer
-    
+
     script(async defer src="https://buttons.github.io/buttons.js")
     block script

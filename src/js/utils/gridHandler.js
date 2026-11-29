@@ -1,43 +1,46 @@
 const wrapper = document.getElementById("tiles");
 
-function createTile(gridProps, index) {
-  let [columns, rows] = getGridSize(gridProps);
+function createTile(gridProps, index, columns) {
   const tile = document.createElement("div");
-  tile.style.opacity = gridProps.toggled ? 0 : 0.95;
+  tile.style.opacity = gridProps.toggled ? 0.14 : 0.94;
   tile.classList.add("tile");
   tile.classList.add(`column-${index % columns}`);
   tile.classList.add(`row-${Math.floor(index / columns)}`);
-  tile.id = index;
+  tile.dataset.index = String(index);
   return tile;
 }
 
-function createTiles(gridProps, quantity) {
-  Array.from(Array(quantity)).map((tile, index) => {
-    wrapper.appendChild(createTile(gridProps, index));
-  });
+function createTiles(gridProps, quantity, columns) {
+  const fragment = document.createDocumentFragment();
+  for (let index = 0; index < quantity; index++) {
+    fragment.appendChild(createTile(gridProps, index, columns));
+  }
+  wrapper.appendChild(fragment);
 }
 
 export function getGridSize(gridProps) {
-  let columns = Math.floor(document.body.clientWidth / gridProps.pxSize);
-  let rows = Math.floor(document.body.clientHeight / gridProps.pxSize);
+  const width = wrapper ? wrapper.clientWidth : window.innerWidth;
+  const height = wrapper ? wrapper.clientHeight : window.innerHeight;
+  const columns = Math.max(4, Math.floor(width / gridProps.pxSize));
+  const rows = Math.max(4, Math.floor(height / gridProps.pxSize));
   return [columns, rows];
 }
 
 export function createGrid(gridProps) {
+  if (!wrapper) return;
   wrapper.innerHTML = "";
-  let [columns, rows] = getGridSize(gridProps);
+  const [columns, rows] = getGridSize(gridProps);
   wrapper.style.setProperty("--columns", columns);
   wrapper.style.setProperty("--rows", rows);
-  createTiles(gridProps, columns * rows);
+  createTiles(gridProps, columns * rows, columns);
 }
 
 export function updateGrid(gridProps, handleOnClick) {
   createGrid(gridProps);
-  document
-    .querySelectorAll(".tile")
-    .forEach((tile) =>
-      tile.addEventListener("click", () => handleOnClick(tile.id))
-    );
+  if (!wrapper) return;
+  wrapper.querySelectorAll(".tile").forEach((tile) => {
+    tile.addEventListener("click", () => handleOnClick(Number(tile.dataset.index)));
+  });
 }
 
 export default { getGridSize, createGrid };
