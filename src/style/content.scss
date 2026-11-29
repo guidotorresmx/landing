@@ -54,63 +54,63 @@ main {
   opacity: 0.38;
 }
 
-/* Floating Hero Overlay */
+/* Floating Hero Overlay (Compact & Bottom-Aligned) */
 .hero-overlay {
   position: absolute;
   inset: 0;
   z-index: 4;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
-  padding: 88px 20px 32px;
+  padding: 80px 20px 24px;
   pointer-events: none;
 }
 
 .hero-panel {
-  max-width: 620px;
+  max-width: 460px;
   width: 100%;
-  padding: 36px 34px;
-  border-radius: 22px;
+  padding: 16px 22px;
+  border-radius: 16px;
   text-align: center;
-  background: rgba(11, 13, 21, 0.72);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: rgba(11, 13, 21, 0.68);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 20px 54px rgba(0, 0, 0, 0.52);
   pointer-events: auto;
 }
 
 .hero-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 5px 14px;
+  gap: 7px;
+  padding: 3px 11px;
   border-radius: 999px;
   font-family: "JetBrains Mono", monospace;
-  font-size: 0.76rem;
-  letter-spacing: 0.04em;
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
   color: $accent-color-sec;
   background: rgba(245, 138, 120, 0.12);
   border: 1px solid rgba(245, 138, 120, 0.28);
-  margin-bottom: 16px;
+  margin-bottom: 8px;
 }
 
 .hero-dot {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: $accent-color-sec;
-  box-shadow: 0 0 10px $accent-color-sec;
+  box-shadow: 0 0 8px $accent-color-sec;
 }
 
 .hero-heading {
   font-family: "Space Grotesk", sans-serif;
-  font-size: clamp(2.4rem, 6vw, 4rem);
+  font-size: clamp(1.5rem, 3vw, 2rem);
   font-weight: 700;
-  line-height: 1.06;
-  letter-spacing: -0.03em;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
   color: #ffffff;
-  margin-bottom: 14px;
+  margin-bottom: 6px;
 
   .accent-text {
     background: linear-gradient(135deg, $accent-color-sec 0%, $accent-color-main 100%);
@@ -121,27 +121,27 @@ main {
 }
 
 .hero-copy {
-  font-size: clamp(0.95rem, 1.8vw, 1.06rem);
+  font-size: 0.87rem;
   color: #b4bcd2;
-  line-height: 1.65;
-  max-width: 48ch;
-  margin: 0 auto 26px;
+  line-height: 1.5;
+  max-width: 44ch;
+  margin: 0 auto 14px;
 }
 
 .hero-cta-group {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .hero-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 10px 20px;
-  border-radius: 12px;
-  font-size: 0.92rem;
+  padding: 8px 15px;
+  border-radius: 10px;
+  font-size: 0.84rem;
   font-weight: 600;
   font-family: inherit;
   cursor: pointer;
@@ -155,13 +155,16 @@ main {
 }
 
 .hero-btn--primary {
-  color: #0b0c12 !important;
-  background: linear-gradient(135deg, $accent-color-sec 0%, $accent-color-main 100%);
-  box-shadow: 0 10px 26px -8px rgba(245, 138, 120, 0.55);
+  color: #ffffff !important;
+  background: linear-gradient(135deg, #d85a4a 0%, #6d46e8 100%);
+  border-color: rgba(255, 255, 255, 0.18);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 8px 22px -6px rgba(109, 70, 232, 0.55);
 
   &:hover {
-    color: #0b0c12 !important;
-    box-shadow: 0 14px 32px -6px rgba(148, 119, 245, 0.65);
+    color: #ffffff !important;
+    background: linear-gradient(135deg, #e26756 0%, #7c56f2 100%);
+    box-shadow: 0 12px 28px -6px rgba(124, 86, 242, 0.65);
   }
 }
 
@@ -178,9 +181,9 @@ main {
 }
 
 .hero-hint {
-  margin-top: 18px;
+  margin-top: 10px;
   font-family: "JetBrains Mono", monospace;
-  font-size: 0.74rem;
+  font-size: 0.7rem;
   color: #828aa3;
 }
 
